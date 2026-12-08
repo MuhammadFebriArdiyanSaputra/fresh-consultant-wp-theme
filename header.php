@@ -45,9 +45,8 @@
 
     <div class="header-search" id="header-search" hidden>
         <div class="container">
-            <form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-                <input type="hidden" name="post_type" value="pelatihan">
-                <input type="search" name="s" placeholder="Cari pelatihan atau kompetensi..." value="<?php echo esc_attr( get_search_query() ); ?>">
+            <form role="search" method="get" action="<?php echo esc_url( get_post_type_archive_link( 'pelatihan' ) ?: home_url( '/pelatihan/' ) ); ?>">
+                <input type="search" name="q" placeholder="Cari pelatihan atau kompetensi..." value="<?php echo isset( $_GET['q'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_GET['q'] ) ) ) : ''; ?>">
                 <button class="btn btn-primary" type="submit">Cari</button>
             </form>
         </div>
