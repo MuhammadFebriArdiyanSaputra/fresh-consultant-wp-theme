@@ -7,7 +7,7 @@
   var navToggle = header.querySelector('.nav-toggle');
   var searchToggle = header.querySelector('.search-toggle');
   var searchPanel = document.getElementById('header-search');
-
+  
   function setNav(open) {
     header.classList.toggle('menu-open', open);
     navToggle.setAttribute('aria-expanded', String(open));
@@ -47,4 +47,17 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+})();
+
+(function () {
+  'use strict';
+
+  var form = document.querySelector('.filter-form');
+  if (!form) return;
+
+  form.querySelectorAll('select').forEach(function (select) {
+    select.addEventListener('change', function () {
+      form.submit();
+    });
+  });
 })();
