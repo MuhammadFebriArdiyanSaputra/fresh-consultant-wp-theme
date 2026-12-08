@@ -1,0 +1,11 @@
+:root {
+  --color-primary: #1e4fa3;
+  --color-navy: #000f2e;
+  --color-light-bg: #e6ecf7;
+  --color-success: #22c55e;
+  --color-text: #111827;
+  --color-muted: #9ca3af;
+  --radius-pill: 999px;
+  --radius-card: 16px;
+  --font-main: "Inter", sans-serif;
+}
