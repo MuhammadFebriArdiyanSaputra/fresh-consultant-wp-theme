@@ -1,0 +1,1 @@
+- Struktur awal tema dan functions.php dibantu Claude. Saya membuat repo, branch, memperbaiki nama file function.php menjadi functions.php, dan menyusun design tokens.
