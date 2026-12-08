@@ -4,6 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once get_template_directory() . '/inc/helpers.php';
+require_once get_template_directory() . '/inc/pelatihan.php';
+require_once get_template_directory() . '/inc/pelatihan-query.php';
+require_once get_template_directory() . '/inc/demo-data.php';
 
 function fresh_body_classes( $classes ) {
     if ( is_post_type_archive( 'pelatihan' ) ) {
