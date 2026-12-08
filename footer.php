@@ -18,8 +18,8 @@
                     <div>
                         <span class="footer-label">Tersertifikasi</span>
                         <div class="badge-iso">
-                            <img src="<?php echo esc_url( fresh_img( 'iso-9001.png' ) ); ?>" alt="ISO 9001:2015" width="48" height="48">
-                            <img src="<?php echo esc_url( fresh_img( 'iso-45001.png' ) ); ?>" alt="ISO 45001:2018" width="48" height="48">
+                            <img src="<?php echo esc_url( fresh_img( 'iso-9001.png' ) ); ?>" alt="ISO 9001:2015" height="72">
+                            <img src="<?php echo esc_url( fresh_img( 'iso-45001.png' ) ); ?>" alt="ISO 45001:2018" height="72">
                         </div>
                     </div>
                 </div>
