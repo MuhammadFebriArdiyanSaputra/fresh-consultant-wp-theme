@@ -3,6 +3,16 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+require_once get_template_directory() . '/inc/helpers.php';
+
+function fresh_body_classes( $classes ) {
+    if ( is_post_type_archive( 'pelatihan' ) ) {
+        $classes[] = 'has-hero';
+    }
+    return $classes;
+}
+add_filter( 'body_class', 'fresh_body_classes' );
+
 function fresh_setup() {
     add_theme_support( 'title-tag' );
     add_theme_support( 'post-thumbnails' );
@@ -16,8 +26,9 @@ function fresh_setup() {
 add_action( 'after_setup_theme', 'fresh_setup' );
 
 function fresh_assets() {
+    wp_enqueue_style( 'fresh-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', array(), null );
     wp_enqueue_style( 'fresh-style', get_stylesheet_uri(), array(), '1.0.0' );
-    wp_enqueue_style( 'fresh-main', get_template_directory_uri() . '/assets/css/main.css', array( 'fresh-style' ), '1.0.0' );
+    wp_enqueue_style( 'fresh-main', get_template_directory_uri() . '/assets/css/main.css', array( 'fresh-style', 'fresh-fonts' ), '1.0.0' );
     wp_enqueue_script( 'fresh-main', get_template_directory_uri() . '/assets/js/main.js', array(), '1.0.0', true );
 }
 add_action( 'wp_enqueue_scripts', 'fresh_assets' );
