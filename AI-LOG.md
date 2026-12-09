@@ -15,3 +15,10 @@ Tools: Claude (chat).
 - Keputusan desain yang diusulkan AI dan saya terima: memakai parameter `q` untuk pencarian arsip (bukan `?s=` bawaan WordPress, karena akan memakai template pencarian), dan memakai taxonomy untuk filter alih-alih meta.
 - Saya kerjakan sendiri: menyimpan ulang permalink, membuat data demo dan memeriksa hasilnya di WP Admin, menyesuaikan nama file gambar hero dan placeholder (`.png`), mengganti foto hero, menguji filter dan pagination di browser.
 - Bug yang ditemukan saat pengujian dan diperbaiki: file `template-parts/training-section.php` belum terbuat sehingga section tidak tampil, data demo belum ada sehingga dropdown filter kosong, dan `main.js` berhenti lebih awal di halaman tanpa form filter karena `if (!form) return;` berada di blok yang sama dengan kode menu header (saya pisahkan menjadi dua blok).
+
+## Branch feat/registration-form
+- Dibantu AI: draf Custom Post Type `pendaftaran` untuk menyimpan data, handler AJAX dengan nonce, validasi di server, honeypot dan pembatasan kirim per IP, notifikasi email ke admin, template `page-pendaftaran.php`, logika form 3 langkah di `registration.js` (validasi per langkah, ringkasan, notifikasi sukses dan gagal), serta CSS form, progress bar, dan toast.
+- Keputusan desain: desain hanya menampilkan langkah 1, jadi isi langkah 2 (data kontak) dan langkah 3 (konfirmasi) dirancang bersama AI. Teks "date" pada desain saya tulis "data" dan "Masukan" menjadi "Masukkan".
+- Analisis alur: awalnya AI menafsirkan form 3 langkah sebagai halaman terpisah dari halaman detail pelatihan. Setelah saya membandingkan ketiga desain, alur disimpulkan bersambung: daftar pelatihan, halaman detail, lalu form pendaftaran (judul pelatihan terisi lewat parameter `?judul=`). Ini asumsi dari desain, bukan keterangan resmi dari pemberi tes.
+- Saya kerjakan sendiri: membuat halaman "Pendaftaran" di WP Admin, memotong gambar pekerja untuk panel kiri, menguji form di desktop dan mobile, serta mengecek data yang masuk di menu Pendaftaran.
+- Bug atau perbaikan yang saya temukan saat pengujian: [isi hanya jika ada, misalnya tombol Kembali, pesan error, tampilan mobile].
