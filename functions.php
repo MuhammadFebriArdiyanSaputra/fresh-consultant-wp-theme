@@ -8,6 +8,8 @@ require_once get_template_directory() . '/inc/pelatihan.php';
 require_once get_template_directory() . '/inc/pelatihan-query.php';
 require_once get_template_directory() . '/inc/demo-data.php';
 require_once get_template_directory() . '/inc/registration.php';
+require_once get_template_directory() . '/inc/pelatihan-detail.php';
+require_once get_template_directory() . '/inc/enrollment.php';
 
 function fresh_body_classes( $classes ) {
     if ( is_post_type_archive( 'pelatihan' ) ) {
@@ -39,6 +41,13 @@ function fresh_assets() {
         wp_localize_script( 'fresh-registration', 'freshReg', array(
             'ajaxUrl' => admin_url( 'admin-ajax.php' ),
             'nonce'   => wp_create_nonce( 'fresh_registration' ),
+        ) );
+    }
+    if ( is_singular( 'pelatihan' ) ) {
+        wp_enqueue_script( 'fresh-detail', get_template_directory_uri() . '/assets/js/detail.js', array(), '1.0.0', true );
+        wp_localize_script( 'fresh-detail', 'freshEnroll', array(
+            'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+            'nonce'   => wp_create_nonce( 'fresh_enrollment' ),
         ) );
     }
 }

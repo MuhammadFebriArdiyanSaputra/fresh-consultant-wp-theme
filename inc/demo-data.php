@@ -96,11 +96,25 @@ function fresh_demo_page() {
         }
     }
 
+    if ( isset( $_POST['fresh_seed_detail'] ) && check_admin_referer( 'fresh_seed_detail_action' ) ) {
+        $count = fresh_seed_detail_content();
+        echo '<div class="notice notice-success"><p>' . esc_html( $count ) . ' pelatihan diisi konten detail contoh.</p></div>';
+    }
+
+    echo '<h2>1. Data pelatihan</h2>';
     echo '<p>Membuat 60 data contoh (30 Sertifikasi dan 30 Non Sertifikasi). Hanya berjalan jika belum ada data pelatihan.</p>';
     echo '<p>Jumlah pelatihan saat ini: <strong>' . esc_html( $total ) . '</strong></p>';
     echo '<form method="post">';
     wp_nonce_field( 'fresh_seed_action' );
     echo '<input type="hidden" name="fresh_seed" value="1">';
     submit_button( 'Buat data demo' );
+    echo '</form>';
+
+    echo '<h2>2. Konten halaman detail</h2>';
+    echo '<p>Mengisi modul, persyaratan, fasilitas, training method, jadwal, dan deskripsi contoh untuk pelatihan yang belum memilikinya. Konten yang sudah diisi tidak ditimpa.</p>';
+    echo '<form method="post">';
+    wp_nonce_field( 'fresh_seed_detail_action' );
+    echo '<input type="hidden" name="fresh_seed_detail" value="1">';
+    submit_button( 'Isi konten detail contoh', 'secondary' );
     echo '</form></div>';
 }
