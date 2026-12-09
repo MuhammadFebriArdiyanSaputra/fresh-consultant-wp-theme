@@ -18,6 +18,7 @@ function fresh_handle_enrollment() {
     }
 
     $ip       = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+    $ip = apply_filters( 'fresh_client_ip', $ip );
     $throttle = 'fresh_enr_' . md5( $ip );
     if ( get_transient( $throttle ) ) {
         wp_send_json_error( array( 'message' => 'Terlalu banyak percobaan. Coba lagi dalam beberapa detik.' ), 429 );
@@ -46,12 +47,12 @@ function fresh_handle_enrollment() {
 
     if ( '' === $data['nama'] ) {
         $errors['nama'] = 'Nama lengkap wajib diisi.';
-    } elseif ( strlen( $data['nama'] ) > 100 ) {
+    } elseif ( mb_strlen( $data['nama'], 'UTF-8' ) > 100 ) {
         $errors['nama'] = 'Nama terlalu panjang.';
     }
     if ( '' === $data['perusahaan'] ) {
         $errors['perusahaan'] = 'Nama perusahaan wajib diisi.';
-    } elseif ( strlen( $data['perusahaan'] ) > 150 ) {
+    } elseif ( mb_strlen( $data['perusahaan'], 'UTF-8' ) > 150 ) {
         $errors['perusahaan'] = 'Nama perusahaan terlalu panjang.';
     }
     if ( ! is_email( $data['email'] ) ) {
@@ -62,7 +63,7 @@ function fresh_handle_enrollment() {
     }
     if ( '' === $data['pesan'] ) {
         $errors['pesan'] = 'Pesan wajib diisi.';
-    } elseif ( strlen( $data['pesan'] ) > 1000 ) {
+    } elseif ( mb_strlen( $data['pesan'], 'UTF-8' ) > 1000 ) {
         $errors['pesan'] = 'Pesan maksimal 1000 karakter.';
     }
 
@@ -107,12 +108,16 @@ function fresh_handle_enrollment() {
         'Telepon: ' . $data['telepon'],
         'Pesan: ' . $data['pesan'],
     );
-    wp_mail(
+
+    $sent = wp_mail(
         get_option( 'admin_email' ),
         'Pendaftaran pelatihan: ' . $judul,
         implode( "\n", $lines ),
         array( 'Reply-To: ' . $data['email'] )
     );
+    if ( ! $sent ) {
+        error_log( 'Fresh Consultant: notification email failed for enrollment #' . $post_id );
+    }
 
     set_transient( $throttle, 1, 20 );
 

@@ -64,6 +64,7 @@ function fresh_ensure_jenis_terms() {
 function fresh_on_activation() {
     fresh_register_pelatihan();
     fresh_ensure_jenis_terms();
+    fresh_ensure_pendaftaran_page();
     flush_rewrite_rules();
 }
 add_action( 'after_switch_theme', 'fresh_on_activation' );

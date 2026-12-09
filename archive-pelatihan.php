@@ -15,8 +15,10 @@ $f = fresh_get_filters();
     <div class="container">
         <form class="filter-form" method="get" action="<?php echo esc_url( get_post_type_archive_link( 'pelatihan' ) ); ?>">
             <div class="filter-search">
-                <span class="filter-search__icon"><?php echo fresh_icon( 'search', 20 ); ?></span>
-                <input type="search" name="q" placeholder="Cari pelatihan atau kompetensi..." value="<?php echo esc_attr( $f['q'] ); ?>">
+                <div class="filter-search__field">
+                    <span class="filter-search__icon"><?php echo fresh_icon( 'search', 20 ); ?></span>
+                    <input type="search" name="q" placeholder="Cari pelatihan atau kompetensi..." value="<?php echo esc_attr( $f['q'] ); ?>">
+                </div>
                 <button class="btn btn-primary" type="submit">Cari Pelatihan</button>
             </div>
 
