@@ -32,14 +32,14 @@
                 'fallback_cb'    => 'fresh_nav_fallback',
             ) );
             ?>
-            <a class="btn btn-primary nav-cta" href="<?php echo esc_url( home_url( '/kontak/' ) ); ?>">Hubungi Kami</a>
+            <a class="btn btn-primary nav-cta" href="<?php echo esc_url( home_url( '/pendaftaran/' ) ); ?>">Hubungi Kami</a>
         </nav>
 
         <div class="header-actions">
             <button class="search-toggle" type="button" aria-controls="header-search" aria-expanded="false" aria-label="Cari">
                 <?php echo fresh_icon( 'search', 18 ); ?>
             </button>
-            <a class="btn btn-primary" href="<?php echo esc_url( home_url( '/kontak/' ) ); ?>">Hubungi Kami</a>
+            <a class="btn btn-primary" href="<?php echo esc_url( home_url( '/pendaftaran/' ) ); ?>">Hubungi Kami</a>
         </div>
     </div>
 
