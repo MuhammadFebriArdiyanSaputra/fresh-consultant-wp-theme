@@ -7,6 +7,7 @@ require_once get_template_directory() . '/inc/helpers.php';
 require_once get_template_directory() . '/inc/pelatihan.php';
 require_once get_template_directory() . '/inc/pelatihan-query.php';
 require_once get_template_directory() . '/inc/demo-data.php';
+require_once get_template_directory() . '/inc/registration.php';
 
 function fresh_body_classes( $classes ) {
     if ( is_post_type_archive( 'pelatihan' ) ) {
@@ -33,5 +34,12 @@ function fresh_assets() {
     wp_enqueue_style( 'fresh-style', get_stylesheet_uri(), array(), '1.0.0' );
     wp_enqueue_style( 'fresh-main', get_template_directory_uri() . '/assets/css/main.css', array( 'fresh-style', 'fresh-fonts' ), '1.0.0' );
     wp_enqueue_script( 'fresh-main', get_template_directory_uri() . '/assets/js/main.js', array(), '1.0.0', true );
+    if ( is_page( 'pendaftaran' ) ) {
+        wp_enqueue_script( 'fresh-registration', get_template_directory_uri() . '/assets/js/registration.js', array(), '1.0.0', true );
+        wp_localize_script( 'fresh-registration', 'freshReg', array(
+            'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+            'nonce'   => wp_create_nonce( 'fresh_registration' ),
+        ) );
+    }
 }
 add_action( 'wp_enqueue_scripts', 'fresh_assets' );
