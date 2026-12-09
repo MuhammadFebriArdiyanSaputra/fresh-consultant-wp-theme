@@ -61,7 +61,8 @@ function fresh_pendaftaran_column_content( $column, $post_id ) {
     } elseif ( 'fresh_kontak' === $column ) {
         echo esc_html( get_post_meta( $post_id, '_reg_email', true ) ) . '<br>' . esc_html( get_post_meta( $post_id, '_reg_telepon', true ) );
     } elseif ( 'fresh_jumlah' === $column ) {
-        echo esc_html( get_post_meta( $post_id, '_reg_jumlah', true ) );
+        $jumlah = get_post_meta( $post_id, '_reg_jumlah', true );
+        echo esc_html( '' !== $jumlah ? $jumlah : '-' );
     }
 }
 add_action( 'manage_pendaftaran_posts_custom_column', 'fresh_pendaftaran_column_content', 10, 2 );
@@ -109,7 +110,7 @@ function fresh_form_field( $args ) {
         $a['required'] ? ' <span class="req" aria-hidden="true">*</span>' : ''
     );
     printf(
-        '<input type="%1$s" id="%2$s" name="%3$s" placeholder="%4$s" value="%5$s" autocomplete="%6$s"%7$s%8$s%9$s%10$s data-rules="%11$s" data-message="%12$s" aria-describedby="%2$s-error">',
+        '<input type="%1$s" id="%2$s" name="%3$s" placeholder="%4$s" value="%5$s" autocomplete="%6$s"%7$s%8$s%9$s data-rules="%10$s" data-message="%11$s" aria-describedby="%2$s-error">',
         esc_attr( $a['type'] ),
         esc_attr( $id ),
         esc_attr( $a['name'] ),
@@ -119,7 +120,6 @@ function fresh_form_field( $args ) {
         $a['required'] ? ' aria-required="true"' : '',
         $a['inputmode'] ? ' inputmode="' . esc_attr( $a['inputmode'] ) . '"' : '',
         $a['maxlength'] ? ' maxlength="' . (int) $a['maxlength'] . '"' : '',
-        '',
         esc_attr( $a['rules'] ),
         esc_attr( $a['message'] )
     );
@@ -143,6 +143,7 @@ function fresh_handle_registration() {
 
     // Simple throttle: one submission per IP every 20 seconds.
     $ip       = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+    $ip = apply_filters( 'fresh_client_ip', $ip );
     $throttle = 'fresh_reg_' . md5( $ip );
     if ( get_transient( $throttle ) ) {
         wp_send_json_error( array( 'message' => 'Terlalu banyak percobaan. Coba lagi dalam beberapa detik.' ), 429 );
@@ -170,10 +171,10 @@ function fresh_handle_registration() {
 
     if ( '' === $data['perusahaan'] ) {
         $errors['perusahaan'] = 'Nama perusahaan wajib diisi.';
-    } elseif ( strlen( $data['perusahaan'] ) > 150 ) {
+    } elseif ( mb_strlen( $data['perusahaan'], 'UTF-8' ) > 150 ) {
         $errors['perusahaan'] = 'Nama perusahaan terlalu panjang.';
     }
-    if ( strlen( $data['judul'] ) > 200 ) {
+    if ( mb_strlen( $data['judul'], 'UTF-8' ) > 200 ) {
         $errors['judul'] = 'Judul pelatihan terlalu panjang.';
     }
     if ( '' !== $data['jumlah'] && ! preg_match( '/^[1-9][0-9]{0,4}$/', $data['jumlah'] ) ) {
@@ -198,7 +199,7 @@ function fresh_handle_registration() {
             $errors['tanggal'] = 'Tanggal tidak boleh sebelum hari ini.';
         }
     }
-    if ( strlen( $data['catatan'] ) > 1000 ) {
+    if ( mb_strlen( $data['catatan'], 'UTF-8' ) > 1000 ) {
         $errors['catatan'] = 'Catatan maksimal 1000 karakter.';
     }
     if ( ! $data['setuju'] ) {
@@ -232,16 +233,32 @@ function fresh_handle_registration() {
     }
     $lines[] = 'Catatan: ' . ( '' !== $data['catatan'] ? $data['catatan'] : '-' );
 
-    wp_mail(
+    $sent = wp_mail(
         get_option( 'admin_email' ),
         'Pendaftaran pelatihan baru: ' . $data['perusahaan'],
         implode( "\n", $lines ),
         array( 'Reply-To: ' . $data['email'] )
     );
+    if ( ! $sent ) {
+        error_log( 'Fresh Consultant: notification email failed for registration #' . $post_id );
+    }
 
     set_transient( $throttle, 1, 20 );
 
     wp_send_json_success( array( 'message' => 'Pendaftaran berhasil dikirim.' ) );
 }
+
+function fresh_ensure_pendaftaran_page() {
+    if ( get_page_by_path( 'pendaftaran' ) ) {
+        return;
+    }
+    wp_insert_post( array(
+        'post_type'   => 'page',
+        'post_status' => 'publish',
+        'post_title'  => 'Pendaftaran',
+        'post_name'   => 'pendaftaran',
+    ) );
+}
+
 add_action( 'wp_ajax_nopriv_fresh_submit_registration', 'fresh_handle_registration' );
 add_action( 'wp_ajax_fresh_submit_registration', 'fresh_handle_registration' );
